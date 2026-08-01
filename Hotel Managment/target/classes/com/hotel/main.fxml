@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            style="-fx-background-color: #0f1117;"
+            fx:controller="com.hotel.controller.MainController">
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #0f1117;">
+            <tabs>
+                <Tab text="🏠  Dashboard">
+                    <content><fx:include source="dashboard.fxml"/></content>
+                </Tab>
+                <Tab text="🛏  Rooms">
+                    <content><fx:include source="rooms.fxml"/></content>
+                </Tab>
+                <Tab text="📋  Booking">
+                    <content><fx:include source="booking.fxml"/></content>
+                </Tab>
+                <Tab text="🧾  Billing">
+                    <content><fx:include source="billing.fxml"/></content>
+                </Tab>
+                <Tab text="📊  History">
+                    <content><fx:include source="history.fxml"/></content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

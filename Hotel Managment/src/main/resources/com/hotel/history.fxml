@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox spacing="20" style="-fx-padding: 28; -fx-background-color: #0f1117;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.HistoryController">
+
+    <VBox spacing="4">
+        <Label text="Booking History"
+               style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="All past guest checkouts"
+               style="-fx-text-fill: #6b7280; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search guest..."
+                   prefWidth="260" onKeyReleased="#handleSearch"/>
+        <Label fx:id="countLabel" text="Total records: 0"
+               style="-fx-text-fill: #6b7280;"/>
+    </HBox>
+
+    <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Guest"    fx:id="hColName"    prefWidth="140"/>
+            <TableColumn text="Room"     fx:id="hColRoom"    prefWidth="80"/>
+            <TableColumn text="Check-In" fx:id="hColIn"      prefWidth="120"/>
+            <TableColumn text="Check-Out" fx:id="hColOut"    prefWidth="120"/>
+            <TableColumn text="Payment"  fx:id="hColPayment" prefWidth="100"/>
+            <TableColumn text="Total"    fx:id="hColTotal"   prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

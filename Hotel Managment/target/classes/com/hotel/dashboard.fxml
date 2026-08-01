@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<ScrollPane fitToWidth="true"
+            style="-fx-background: #0f1117; -fx-background-color: #0f1117;"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hotel.controller.DashboardController">
+    <content>
+        <VBox spacing="24" style="-fx-padding: 30; -fx-background-color: #0f1117;">
+
+            <!-- Header -->
+            <VBox spacing="4">
+                <Label text="Hotel Management System"
+                       style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+                <Label text="Welcome back! Here is your hotel overview."
+                       style="-fx-text-fill: #6b7280; -fx-font-size: 13px;"/>
+            </VBox>
+
+            <!-- Stat Cards -->
+            <HBox spacing="16">
+                <VBox styleClass="card-blue" prefWidth="180" spacing="6">
+                    <Label fx:id="totalRoomsLabel" text="0"
+                           style="-fx-text-fill: #818cf8; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <Label text="Total Rooms"
+                           style="-fx-text-fill: #a5b4fc; -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox styleClass="card-green" prefWidth="180" spacing="6">
+                    <Label fx:id="availableLabel" text="0"
+                           style="-fx-text-fill: #34d399; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <Label text="Available Rooms"
+                           style="-fx-text-fill: #6ee7b7; -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox styleClass="card-red" prefWidth="180" spacing="6">
+                    <Label fx:id="occupiedLabel" text="0"
+                           style="-fx-text-fill: #f87171; -fx-font-size: 32px; -fx-font-weight: bold;"/>
+                    <Label text="Occupied Rooms"
+                           style="-fx-text-fill: #fca5a5; -fx-font-size: 12px;"/>
+                </VBox>
+                <VBox styleClass="card-yellow" prefWidth="180" spacing="6">
+                    <Label fx:id="revenueLabel" text="Rs.0"
+                           style="-fx-text-fill: #fbbf24; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                    <Label text="Total Revenue"
+                           style="-fx-text-fill: #fcd34d; -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Recent Bookings -->
+            <VBox spacing="12" styleClass="card">
+                <Label text="Recent Bookings"
+                       style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <TableView fx:id="recentTable" prefHeight="200">
+                    <columns>
+                        <TableColumn text="Guest Name" fx:id="dColName" prefWidth="160"/>
+                        <TableColumn text="Room"       fx:id="dColRoom" prefWidth="80"/>
+                        <TableColumn text="Check-In"   fx:id="dColIn"   prefWidth="120"/>
+                        <TableColumn text="Check-Out"  fx:id="dColOut"  prefWidth="120"/>
+                        <TableColumn text="Total"      fx:id="dColTotal" prefWidth="100"/>
+                        <TableColumn text="Status"     fx:id="dColStatus" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Refresh Button -->
+            <HBox>
+                <Button text="Refresh Dashboard" onAction="#handleRefresh"/>
+            </HBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

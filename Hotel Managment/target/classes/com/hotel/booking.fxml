@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<ScrollPane fitToWidth="true"
+            style="-fx-background: #0f1117; -fx-background-color: #0f1117;"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hotel.controller.BookingController">
+    <content>
+        <VBox spacing="20" style="-fx-padding: 28; -fx-background-color: #0f1117;">
+
+            <!-- Header -->
+            <VBox spacing="4">
+                <Label text="Room Booking"
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label text="Book rooms for guests"
+                       style="-fx-text-fill: #6b7280; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <!-- Booking Form Card -->
+            <VBox styleClass="card" spacing="16">
+                <Label text="New Booking"
+                       style="-fx-text-fill: #e5e7eb; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <GridPane hgap="16" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints minWidth="200"/>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints minWidth="200"/>
+                    </columnConstraints>
+                    <Label text="Guest Name" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="nameField" promptText="Full name" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Contact No" GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="contactField" promptText="Phone number" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                    <Label text="Email" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="emailField" promptText="email@example.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Room" GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-text-fill: #9ca3af;"/>
+                    <ComboBox fx:id="roomCombo" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    <Label text="Check-In" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="checkInField" promptText="YYYY-MM-DD" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Check-Out" GridPane.rowIndex="2" GridPane.columnIndex="2" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="checkOutField" promptText="YYYY-MM-DD" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    <Label text="Payment" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #9ca3af;"/>
+                    <ComboBox fx:id="paymentCombo" prefWidth="200" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Discount" GridPane.rowIndex="3" GridPane.columnIndex="2" style="-fx-text-fill: #9ca3af;"/>
+                    <TextField fx:id="discountField" promptText="discount percent" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                </GridPane>
+
+                <!-- Services -->
+                <VBox spacing="8">
+                    <Label text="Additional Services"
+                           style="-fx-text-fill: #9ca3af; -fx-font-size: 12px;"/>
+                    <HBox spacing="24">
+                        <CheckBox fx:id="foodCheck" text="Food Service (Rs.500/day)"/>
+                        <CheckBox fx:id="laundryCheck" text="Laundry Service (Rs.200/day)"/>
+                    </HBox>
+                </VBox>
+
+                <Button text="Confirm Booking" onAction="#handleBook"/>
+            </VBox>
+
+            <!-- Current Bookings -->
+            <VBox styleClass="card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Active Bookings"
+                           style="-fx-text-fill: #e5e7eb; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    <TextField fx:id="searchCustomer" promptText="Search guest..."
+                               prefWidth="200" onKeyReleased="#handleCustomerSearch"/>
+                </HBox>
+                <TableView fx:id="bookingTable" prefHeight="180">
+                    <columns>
+                        <TableColumn text="Guest"     fx:id="bColName"     prefWidth="130"/>
+                        <TableColumn text="Room"      fx:id="bColRoom"     prefWidth="80"/>
+                        <TableColumn text="Check-In"  fx:id="bColCheckIn"  prefWidth="110"/>
+                        <TableColumn text="Check-Out" fx:id="bColCheckOut" prefWidth="110"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Checkout Section -->
+            <VBox styleClass="card" spacing="12">
+                <Label text="Checkout"
+                       style="-fx-text-fill: #e5e7eb; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <HBox spacing="16" alignment="CENTER_LEFT">
+                    <Label text="Select Room" style="-fx-text-fill: #9ca3af;"/>
+                    <ComboBox fx:id="checkoutCombo" prefWidth="150"/>
+                    <Button text="Checkout" onAction="#handleCheckout"
+                            styleClass="button-danger"/>
+                    <Label fx:id="billLabel" text=""
+                           style="-fx-text-fill: #34d399; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

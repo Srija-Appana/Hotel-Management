@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox spacing="20" style="-fx-padding: 28; -fx-background-color: #0f1117;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.RoomsController">
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label text="Room Management"
+               style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Add and manage hotel rooms"
+               style="-fx-text-fill: #6b7280; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <!-- Add Room Card -->
+    <VBox styleClass="card" spacing="16">
+        <Label text="Add New Room"
+               style="-fx-text-fill: #e5e7eb; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <GridPane hgap="16" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints minWidth="180"/>
+                <ColumnConstraints minWidth="100"/>
+                <ColumnConstraints minWidth="180"/>
+            </columnConstraints>
+            <Label text="Room No" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   style="-fx-text-fill: #9ca3af;"/>
+            <TextField fx:id="roomNoField" promptText="e.g. 101"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Price/Day" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                   style="-fx-text-fill: #9ca3af;"/>
+            <TextField fx:id="priceField" promptText="e.g. 2500"
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+            <Label text="Type" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   style="-fx-text-fill: #9ca3af;"/>
+            <HBox spacing="12" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <ComboBox fx:id="typeCombo" prefWidth="150"/>
+                <CheckBox fx:id="acCheck" text="AC Room"
+                          style="-fx-text-fill: #9ca3af;"/>
+            </HBox>
+        </GridPane>
+        <HBox spacing="12">
+            <Button text="Add Room" onAction="#handleAddRoom"/>
+            <Button text="Clear" onAction="#handleClear"
+                    styleClass="button-outline"/>
+        </HBox>
+    </VBox>
+
+    <!-- Search and Filter -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by room number..."
+                   prefWidth="260" onKeyReleased="#handleSearch"/>
+        <Button text="Available Only" onAction="#handleAvailableFilter"
+                styleClass="button-success"/>
+        <Button text="Show All" onAction="#handleShowAll"
+                styleClass="button-outline"/>
+        <Label fx:id="statsLabel" text="Total: 0  |  Available: 0  |  Occupied: 0"
+               style="-fx-text-fill: #6b7280; -fx-padding: 0 0 0 10;"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="roomTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Room No" fx:id="colRoomNo" prefWidth="90"/>
+            <TableColumn text="Type"    fx:id="colType"   prefWidth="90"/>
+            <TableColumn text="AC"      fx:id="colAc"     prefWidth="70"/>
+            <TableColumn text="Price/Day" fx:id="colPrice" prefWidth="110"/>
+            <TableColumn text="Status"  fx:id="colStatus" prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

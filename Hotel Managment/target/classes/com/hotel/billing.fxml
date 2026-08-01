@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<VBox spacing="20" style="-fx-padding: 28; -fx-background-color: #0f1117;"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hotel.controller.BillingController">
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label text="Billing Management"
+               style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="View and manage all billing records"
+               style="-fx-text-fill: #6b7280; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <!-- Summary Cards -->
+    <HBox spacing="16">
+        <VBox styleClass="card-green" prefWidth="200" spacing="6">
+            <Label fx:id="totalRevenueLabel" text="Rs.0"
+                   style="-fx-text-fill: #34d399; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label text="Total Revenue"
+                   style="-fx-text-fill: #6ee7b7; -fx-font-size: 12px;"/>
+        </VBox>
+        <VBox styleClass="card-blue" prefWidth="200" spacing="6">
+            <Label fx:id="totalBookingsLabel" text="0"
+                   style="-fx-text-fill: #818cf8; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label text="Total Checkouts"
+                   style="-fx-text-fill: #a5b4fc; -fx-font-size: 12px;"/>
+        </VBox>
+        <VBox styleClass="card-yellow" prefWidth="200" spacing="6">
+            <Label fx:id="avgBillLabel" text="Rs.0"
+                   style="-fx-text-fill: #fbbf24; -fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label text="Average Bill"
+                   style="-fx-text-fill: #fcd34d; -fx-font-size: 12px;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Search -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by guest name..."
+                   prefWidth="260" onKeyReleased="#handleSearch"/>
+        <Button text="Refresh" onAction="#handleRefresh"/>
+    </HBox>
+
+    <!-- Billing Table -->
+    <TableView fx:id="billingTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn text="Guest"    fx:id="bColName"    prefWidth="130"/>
+            <TableColumn text="Room"     fx:id="bColRoom"    prefWidth="80"/>
+            <TableColumn text="Check-In" fx:id="bColIn"      prefWidth="110"/>
+            <TableColumn text="Check-Out" fx:id="bColOut"    prefWidth="110"/>
+            <TableColumn text="Payment"  fx:id="bColPayment" prefWidth="100"/>
+            <TableColumn text="Total"    fx:id="bColTotal"   prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>
